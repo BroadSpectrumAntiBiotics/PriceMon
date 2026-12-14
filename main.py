@@ -6,14 +6,13 @@ from bs4 import BeautifulSoup as bs
 import re
 import csv
 import time
+from mail import send_email # Setup Mailing when necessary and add to Actions tab at last.
 
 RED = "\033[91m"
 GREEN = "\033[92m"
 YELLOW = "\033[93m"
 BLUE = "\033[94m"
 RESET = "\033[0m"
-
-
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
@@ -26,6 +25,8 @@ def check_product(url, discount):
     # Will be expanded to a list
     item_url = url  # Example product URL
 
+    website = re.findall("https://(.*?)/", item_url)[0]
+    # Define a trendyol, amazon, temu... functions for varying websites (see line 29)
     site = req.get(item_url, headers=headers)
     soup = bs(site.text, "html.parser")
 
