@@ -95,8 +95,7 @@ Run the helper directly:
 python3 mail.py
 ```
 
-Use a Gmail app password rather than the account's normal password. Keep `.env`
-out of source control; it is excluded by `.gitignore`.
+Use a Gmail app password rather than the account's normal password.
 
 ## Current limitations
 
@@ -128,8 +127,6 @@ which Trendyol price elements are present.
 
 ## Expected future direction
 
-The comments and structure indicate the intended project evolution:
-
 - Add product entries interactively from the terminal.
 - Find products from a name and brand instead of requiring a direct URL.
 - Add separate site-specific parsers and a reusable product interface.
@@ -148,7 +145,6 @@ The comments and structure indicate the intended project evolution:
 - It is not a real-time inventory or stock tracker.
 - It does not guarantee correct extraction when a retailer changes or blocks
   scraping.
-- It does not bypass anti-bot measures or retailer terms of service.
 - It does not place orders or provide purchase automation.
 - It is not production-ready for personal credentials or large-scale monitoring.
 
