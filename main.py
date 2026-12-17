@@ -8,6 +8,8 @@ import csv
 import time
 from mail import send_email # Setup Mailing when necessary and add to Actions tab at last.
 
+message = []
+
 RED = "\033[91m"
 GREEN = "\033[92m"
 YELLOW = "\033[93m"
@@ -55,11 +57,12 @@ def check_product(url, discount):
     if discount != 0:
         discount_percentage = (float(og_price)-float(price))/float(og_price) * 100 
         if discount_percentage >= float(discount) and price != og_price: # type: ignore because if discount is None we won't reach this point
-            print(f"\nThis product {YELLOW}[{product_name}]{RESET} has a discount of {GREEN}{discount_percentage:.2f}%{RESET} and is priced as:\n{GREEN}{price} ₼{RESET}")
+            message.append(f"\n[{product_name}] has a discount of {discount_percentage:.2f}% and is priced as:\n{price} ₼")
 
 with open("products.csv", "r", newline="", encoding="utf-8") as csvfile:
     reader = csv.DictReader(csvfile)
     for row in reader:
         check_product(row["url"], row["discount"])
 
+send_email("\n".join(message))
         
